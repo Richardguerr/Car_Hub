@@ -53,6 +53,9 @@ export const manufacturers = [
     { title: "2021", value: "2021" },
     { title: "2022", value: "2022" },
     { title: "2023", value: "2023" },
+    { title: "2024", value: "2024" },
+    { title: "2025", value: "2025" },
+    { title: "2026", value: "2026" },
   ];
   
   export const fuels = [
@@ -72,25 +75,25 @@ export const manufacturers = [
   
   export const footerLinks = [
     {
-      title: "About",
+      title: "Nosotros",
       links: [
-        { title: "How it works", url: "/" },
-        { title: "Featured", url: "/" },
-        { title: "Partnership", url: "/" },
-        { title: "Bussiness Relation", url: "/" },
+        { title: "Cómo funciona", url: "/" },
+        { title: "Destacados", url: "/" },
+        { title: "Alianzas", url: "/" },
+        { title: "Empresas", url: "/" },
       ],
     },
     {
-      title: "Company",
+      title: "Compañía",
       links: [
-        { title: "Events", url: "/" },
+        { title: "Eventos", url: "/" },
         { title: "Blog", url: "/" },
         { title: "Podcast", url: "/" },
-        { title: "Invite a friend", url: "/" },
+        { title: "Invita a un amigo", url: "/" },
       ],
     },
     {
-      title: "Socials",
+      title: "Redes",
       links: [
         { title: "Discord", url: "/" },
         { title: "Instagram", url: "/" },

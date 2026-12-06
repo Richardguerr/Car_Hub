@@ -18,23 +18,24 @@ export interface SearchManufacturerProps {
 }
 
 export interface CarProps{
-    city_mpg:number;
+    city_mpg?:number;
     class:string;
-    combination_mpg:number;
+    combination_mpg?:number;
     cylinders:number;
     displacement:number;
     drive:string;
     fuel_type:string;
-    highway_mpg:number;
+    highway_mpg?:number;
     make:string;
     model:string;
     transmission:string;
     year:number;
+    image?:string; // foto real principal (Wikimedia Commons)
 };
 
 export interface FilterProps {
     manufacturer: string,
-    year: number,
+    year: number | string,
     fuel: string,
     limit: number,
     model: string,

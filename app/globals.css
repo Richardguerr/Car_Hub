@@ -39,120 +39,141 @@
 
 /* START: Hero styles */
 .hero {
-  @apply flex xl:flex-row flex-col gap-5 relative z-0 max-w-[1440px] mx-auto;
+  @apply flex xl:flex-row flex-col gap-5 relative z-0 max-w-[1440px] mx-auto isolate;
 }
 
 .hero__title {
-  @apply 2xl:text-[72px] sm:text-[64px] text-[50px] font-extrabold;
+  @apply 2xl:text-[72px] sm:text-[60px] text-[44px] font-extrabold leading-[1.05] tracking-tight mt-6 text-black-100;
 }
 
 .hero__subtitle {
-  @apply text-[27px] text-black-100 font-light mt-5;
+  @apply text-lg sm:text-xl text-grey font-normal mt-6 max-w-xl leading-relaxed;
 }
 
 .hero__image-container {
-  @apply xl:flex-[1.5] flex justify-end items-end w-full xl:h-screen;
+  @apply xl:flex-[1.4] flex justify-end items-center w-full xl:h-screen xl:min-h-[720px] px-6 sm:px-16 xl:pl-0 xl:pr-12 xl:pt-20;
 }
 
 .hero__image {
-  @apply relative xl:w-full w-[90%] xl:h-full h-[590px] z-0;
+  @apply relative w-full xl:h-[80%] h-[420px] sm:h-[520px] cursor-grab active:cursor-grabbing rounded-[32px] overflow-hidden
+    bg-gradient-to-b from-[#2a0b4f] via-[#a32c7c] to-[#ff9a5a] ring-1 ring-black/5
+    shadow-[0_40px_80px_-30px_rgba(91,26,138,.65)];
 }
 
-.hero__image-overlay {
-  @apply absolute xl:-top-24 xl:-right-1/2 -right-1/4 bg-hero-bg bg-repeat-round -z-10 w-full xl:h-screen h-[590px] overflow-hidden;
+.text-gradient {
+  @apply bg-gradient-to-r from-primary-blue via-sky-500 to-secondary-orange bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: gradient-pan 6s ease-in-out infinite;
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
 }
 /* END: Hero styles */
 
-/* START: Home styles */
+/* START: Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-primary-blue text-white font-semibold px-7 py-4 shadow-xl shadow-primary-blue/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-primary-blue/50 active:translate-y-0 active:scale-[.97];
+}
 
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur border border-black/10 text-black-100 font-semibold px-7 py-4 transition-all duration-300 hover:border-primary-blue hover:text-primary-blue hover:-translate-y-0.5 active:scale-[.97];
+}
+
+.btn-nav {
+  @apply inline-flex items-center gap-2 rounded-full bg-white text-primary-blue font-semibold text-sm px-5 py-2.5 shadow-md shadow-primary-blue/10 border border-primary-blue/10 transition-all duration-300 hover:bg-primary-blue hover:text-white hover:shadow-primary-blue/30 active:scale-95;
+}
+
+.nav-link {
+  @apply relative px-3 py-2 text-sm font-semibold text-black-100 after:absolute after:left-3 after:right-3 after:bottom-1 after:h-0.5 after:bg-primary-blue after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100;
+}
+/* END: Buttons */
+
+/* START: Home styles */
 .home__text-container {
-  @apply flex flex-col items-start justify-start gap-y-2.5 text-black-100;
+  @apply flex flex-col items-start justify-start gap-y-3 text-black-100;
 }
 
 .home__filters {
-  @apply mt-12 w-full flex-between items-center flex-wrap gap-5;
+  @apply relative z-30 mt-10 w-full flex flex-col lg:flex-row lg:items-center gap-3;
 }
 
 .home__filter-container {
-  @apply flex justify-start flex-wrap items-center gap-2;
+  @apply grid grid-cols-2 gap-3 lg:flex lg:shrink-0;
 }
 
 .home__cars-wrapper {
-  @apply grid 2xl:grid-cols-4 xl:grid-cols-3 md:grid-cols-2 grid-cols-1 w-full gap-8 pt-14;
+  @apply grid 2xl:grid-cols-4 xl:grid-cols-3 md:grid-cols-2 grid-cols-1 w-full gap-7 pt-12;
 }
 
 .home__error-container {
-  @apply mt-16 flex justify-center items-center flex-col gap-2;
+  @apply mt-20 flex justify-center items-center flex-col gap-3;
+}
+
+.skeleton {
+  @apply bg-gradient-to-r from-[#e6ebfa] via-[#f7f9ff] to-[#e6ebfa] animate-shimmer;
+  background-size: 200% 100%;
 }
 /* END: Home styles */
 
 /* START: Car Card styles */
 .car-card {
-  @apply flex flex-col p-6 justify-center items-start text-black-100 bg-primary-blue-100 hover:bg-white hover:shadow-md rounded-3xl;
+  @apply relative flex flex-col p-3 text-black-100 bg-white rounded-[28px] border border-black/5
+    shadow-[0_2px_20px_-8px_rgba(43,89,255,.18)] transition-[transform,box-shadow] duration-300 ease-out
+    hover:shadow-[0_30px_60px_-20px_rgba(43,89,255,.35)];
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  will-change: transform;
 }
 
-.car-card__content {
-  @apply w-full flex justify-between items-start gap-2;
+.car-card:hover {
+  transition-duration: 120ms;
 }
 
-.car-card__content-title {
-  @apply text-[22px] leading-[26px] font-bold capitalize;
+.car-card__glare {
+  @apply pointer-events-none absolute inset-0 z-20 rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .35), transparent 45%);
+  mix-blend-mode: soft-light;
+}
+
+.car-card__media {
+  @apply relative h-52 w-full rounded-[22px] overflow-hidden bg-primary-blue-100;
+  transform-style: preserve-3d;
+}
+
+.car-card__chip {
+  @apply rounded-full bg-white/85 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-black-100 shadow-sm;
 }
 
 .car-card__price {
-  @apply flex mt-6 text-[32px] leading-[38px] font-extrabold;
+  @apply flex items-baseline gap-1 rounded-2xl bg-black/35 backdrop-blur-md border border-white/20 px-3 py-1.5 text-white;
 }
 
-.car-card__price-dollar {
-  @apply self-start text-[14px] leading-[17px] font-semibold;
+.car-card__content-title {
+  @apply text-[20px] leading-[26px] font-extrabold capitalize;
 }
 
-.car-card__price-day {
-  @apply self-end text-[14px] leading-[17px] font-medium;
+.car-card__spec {
+  @apply flex flex-1 basis-auto justify-center items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary-blue-100 px-2.5 py-2 text-[12px] font-semibold text-black-100
+    transition-colors duration-300 group-hover:bg-primary-blue/10;
 }
 
-.car-card__image {
-  @apply relative w-full h-40 my-3 object-contain;
-}
-
-.car-card__icon-container {
-  @apply flex group-hover:invisible w-full justify-between text-grey;
-}
-
-.car-card__icon {
-  @apply flex flex-col justify-center items-center gap-2;
-}
-
-.car-card__icon-text {
-  @apply text-[14px] leading-[17px];
-}
-
-.car-card__btn-container {
-  @apply hidden group-hover:flex absolute bottom-0 w-full z-10;
+.car-card__cta {
+  @apply relative overflow-hidden mt-1 w-full flex items-center justify-between rounded-full bg-black-100 text-white font-semibold text-sm pl-5 pr-2 py-2
+    transition-transform duration-200 active:scale-[.98];
 }
 /* END: Car Card styles */
 
-/* START: Car Details styles */
-.car-details__dialog-panel {
-  @apply relative w-full max-w-lg max-h-[90vh] overflow-y-auto transform rounded-2xl bg-white p-6 text-left shadow-xl transition-all flex flex-col gap-5;
-}
-
-.car-details__close-btn {
-  @apply absolute top-2 right-2 z-10 w-fit p-2 bg-primary-blue-100 rounded-full;
-}
-
-.car-details__main-image {
-  @apply relative w-full h-40 bg-pattern bg-cover bg-center rounded-lg;
-}
-/* END: Car Details styles */
-
 /* START: Custom Filter styles */
 .custom-filter__btn {
-  @apply relative w-full min-w-[127px] flex justify-between items-center cursor-default rounded-lg bg-white py-2 px-3 text-left shadow-md sm:text-sm border;
+  @apply relative w-full lg:w-[170px] h-14 flex items-center gap-3 rounded-2xl bg-white px-4 text-left text-sm border border-black/10
+    shadow-sm transition-all duration-200 hover:border-primary-blue/50 hover:shadow-md outline-none;
 }
 
 .custom-filter__options {
-  @apply absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm;
+  @apply absolute right-0 z-50 mt-2 max-h-64 w-full min-w-[170px] overflow-auto rounded-2xl bg-white py-1 text-sm
+    shadow-2xl shadow-black/10 ring-1 ring-black/5 focus:outline-none origin-top;
 }
 /* END: Custom Filter styles */
 
@@ -188,32 +209,59 @@
 
 /* START: searchbar styles */
 .searchbar {
-  @apply flex items-center justify-start max-sm:flex-col w-full relative max-sm:gap-4 max-w-3xl;
+  @apply relative flex-1 w-full flex max-sm:flex-col items-center gap-2 rounded-[28px] sm:rounded-full bg-white border border-black/10 p-2
+    shadow-[0_10px_40px_-15px_rgba(43,89,255,.3)] transition-shadow duration-300 focus-within:shadow-[0_10px_40px_-10px_rgba(43,89,255,.45)] focus-within:border-primary-blue/40;
 }
 
 .searchbar__item {
-  @apply flex-1 max-sm:w-full flex justify-start items-center relative;
+  @apply flex-1 w-full flex justify-start items-center relative;
 }
 
 .searchbar__input {
-  @apply w-full h-[48px] pl-12 p-4 bg-light-white rounded-r-full max-sm:rounded-full outline-none cursor-pointer text-sm;
+  @apply w-full h-11 pl-12 pr-4 bg-transparent rounded-full outline-none text-sm font-medium placeholder:text-grey/80 transition-colors hover:bg-primary-blue-100 focus:bg-primary-blue-100;
 }
 /* END: searchbar styles */
 
 /* START: search manufacturer styles */
 .search-manufacturer {
-  @apply flex-1 max-sm:w-full flex justify-start items-center;
+  @apply flex-1 w-full flex justify-start items-center;
 }
 
 .search-manufacturer__input {
-  @apply w-full h-[48px] pl-12 p-4 rounded-l-full max-sm:rounded-full bg-light-white outline-none cursor-pointer text-sm;
+  @apply w-full h-11 pl-12 pr-4 rounded-full bg-transparent outline-none text-sm font-medium placeholder:text-grey/80 transition-colors hover:bg-primary-blue-100 focus:bg-primary-blue-100;
 }
 
 .search-manufacturer__options {
-  @apply absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm;
+  @apply absolute left-0 z-50 mt-3 max-h-72 w-full min-w-[240px] overflow-auto rounded-2xl bg-white p-1 text-sm
+    shadow-2xl shadow-black/10 ring-1 ring-black/5 focus:outline-none;
 }
 
 .search-manufacturer__option {
-  @apply cursor-default select-none py-2 pl-10 pr-4;
+  @apply relative cursor-pointer select-none rounded-xl py-2.5 pl-10 pr-4 transition-colors;
 }
 /* END: search manufacturer styles */
+
+/* START: Gallery / 3D styles */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* END: Gallery / 3D styles */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  @apply bg-primary-blue text-white;
+}
+
+/* Accesibilidad: sin animaciones para quien lo pide en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
